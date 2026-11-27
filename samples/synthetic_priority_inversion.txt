@@ -1,0 +1,51 @@
+# Synthetic traceprinter text (hand-written, NOT a real capture).
+# 1 MHz cycle rate, so 1 cycle = 1 us.
+#
+# Story: on CPU 0, low-priority thread "holder" (prio 10) runs a long
+# critical section while high-priority "rt_task" (prio 50) waits:
+#   * rt_task job 1: ready at 2000, runs at 2800 -> 800 us inversion,
+#     response 1200 us (deadline 500 us: MISS).
+#   * rt_task job 2: ready at 5000, runs at 5100 -> no inversion,
+#     response 400 us (deadline met).
+# On CPU 1, "logger" runs with a 50 us interrupt (THINTR) at t=1500.
+TRACEPRINTER version 8.0.0
+TRACE_CYCLES_PER_SEC:: 1000000
+TRACE_CPU_NUM:: 2
+TRACE_SYS_RELEASE:: QNX 8.0.0 (synthetic)
+ -- KERNEL EVENTS --
+t:0x0 CPU:00 CONTROL         :TIME               msb:0x00000000 lsb(offset):0x00000000
+t:0x0 CPU:00 CONTROL         :BUFFER             sequence = 1, num_events = 25
+t:0x0 CPU:00 PROCESS         :PROCCREATE_NAME
+                    ppid:0
+                    pid:100
+                    name:demo
+t:0x0 CPU:00 PROCESS         :PROCTHREAD_NAME
+                    pid:100
+                    tid:1
+                    name:holder
+t:0x0 CPU:00 PROCESS         :PROCTHREAD_NAME
+                    pid:100
+                    tid:2
+                    name:rt_task
+t:0x0 CPU:00 PROCESS         :PROCTHREAD_NAME
+                    pid:100
+                    tid:3
+                    name:logger
+t:0x0 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:2
+t:0x0 CPU:01 THREAD          :THRUNNING          pid:1 tid:2 priority:0 policy:2
+t:0x3e8 CPU:00 THREAD          :THRUNNING          pid:100 tid:1 priority:10 policy:2
+t:0x3e8 CPU:01 THREAD          :THRUNNING          pid:100 tid:3 priority:12 policy:2
+t:0x5dc CPU:01 INTERRUPT       :INT_DELIVER         intr_id:0xe(14)
+t:0x5dc CPU:01 THREAD          :THINTR             pid:1 tid:7 priority:255 policy:2
+t:0x60e CPU:01 THREAD          :THRUNNING          pid:100 tid:3 priority:12 policy:2
+t:0x7d0 CPU:00 THREAD          :THREADY            pid:100 tid:2 priority:50 policy:2
+t:0x7d0 CPU:01 THREAD          :THRECEIVE          pid:100 tid:3 priority:12 policy:2
+t:0xaf0 CPU:00 THREAD          :THRECEIVE          pid:100 tid:1 priority:10 policy:2
+t:0xaf0 CPU:00 THREAD          :THRUNNING          pid:100 tid:2 priority:50 policy:2
+t:0xc80 CPU:00 THREAD          :THRECEIVE          pid:100 tid:2 priority:50 policy:2
+t:0xc80 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:2
+t:0x1388 CPU:00 THREAD          :THREADY            pid:100 tid:2 priority:50 policy:2
+t:0x13ec CPU:00 THREAD          :THRUNNING          pid:100 tid:2 priority:50 policy:2
+t:0x1518 CPU:00 THREAD          :THRECEIVE          pid:100 tid:2 priority:50 policy:2
+t:0x1518 CPU:00 THREAD          :THRUNNING          pid:1 tid:1 priority:0 policy:2
+t:0x1b58 CPU:00 CONTROL         :BUFFER_END         cookie1 = e6e6e6e6, cookie2 = e6e6e6e6

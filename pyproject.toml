@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qnx-trace-analyzer"
+version = "0.1.0"
+description = "Host tool that analyses QNX kernel traces: scheduling latency, priority inversions, ISR/DPC time, deadline misses, with HTML timeline reports."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Tatang Agus Rudiansyah" }]
+dependencies = []
+
+[project.scripts]
+qnx-trace = "qnx_trace.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
