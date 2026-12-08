@@ -19,6 +19,18 @@ Tooling & Host Tools*). No dependencies — Python 3.10+ only.
 Demo video: https://youtu.be/4dRtOa1vhiw
 Devpost submission: https://devpost.com/software/qnx-trace-analyzer
 
+## Reviewer checklist
+
+- **QNX version:** QNX 8.0 traces.
+- **Target:** host tool supporting QNX 8.0 development; the shipped
+  real sample was captured on QNX 8.0.0 x86_64 QEMU.
+- **Toolchain:** Python 3.10+ and pip. No QNX SDP, `qcc`, or live
+  QNX target is required to run the analyser.
+- **QNX inputs:** `tracelogger` binary `.kev` files and
+  `traceprinter` text output.
+- **Limitation:** no live QNX 8.0 QEMU validation was performed by
+  the author (see "Validation scope" below).
+
 ## Validation scope (please read)
 
 Validated against the documented format, a calibration corpus of **8
@@ -37,7 +49,7 @@ hardware real-time evidence.
 
 ```console
 $ git clone https://github.com/Omooii/QNX-Trace-Analyzer.git
-$ cd trace-analyzer
+$ cd QNX-Trace-Analyzer
 $ python3 -m venv .venv && .venv/bin/pip install -e .
 $ qnx-trace --version
 qnx-trace 0.1.0
