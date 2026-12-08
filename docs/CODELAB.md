@@ -25,7 +25,7 @@ inversions, check deadlines, and read the HTML timeline report.
 
 ```console
 $ git clone <this repo>
-$ cd trace-analyzer
+$ cd QNX-Trace-Analyzer
 $ python3 -m venv .venv && .venv/bin/pip install -e .
 $ qnx-trace --version
 qnx-trace 0.1.0
