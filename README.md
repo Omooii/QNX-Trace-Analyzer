@@ -16,7 +16,7 @@ It parses both inputs QNX developers actually have:
 Built for the **QNX Global Hackathon** (Devpost, category *Developer
 Tooling & Host Tools*). No dependencies — Python 3.10+ only.
 
-Demo video: https://youtu.be/4dRtOa1vhiw
+Demo video: https://youtu.be/YyHU-uIZ02E
 Devpost submission: https://devpost.com/software/qnx-trace-analyzer
 
 ## Reviewer checklist
@@ -163,7 +163,7 @@ example deadline config. See `samples/README.md` for provenance.
 - `docs/DEVPOST.md` — the Devpost submission write-up (inspiration,
   what it does, how it was built, challenges, what was learned).
 - `demo/qnx-trace-analyzer-demo.mp4` — demo video (1:45, 1280×720).
-  Watch it on YouTube: https://youtu.be/4dRtOa1vhiw
+  Watch it on YouTube: https://youtu.be/YyHU-uIZ02E
   install, validation, analysis of the synthetic trace, the HTML
   report, the real `.kev` excerpt, and the validation scope.
 
